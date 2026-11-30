@@ -3,9 +3,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="AmigosMauiV1.Views.SignUpView"
              BackgroundColor="{AppThemeBinding Light=#F3F4F6, Dark=#0D0D0D}">
-   
-    <ScrollView>
 
+    <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="12" VerticalOptions="Center">
             <!-- 1. Circular User Avatar -->
             <Border StrokeShape="RoundRectangle 45"

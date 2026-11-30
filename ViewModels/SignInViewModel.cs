@@ -122,6 +122,10 @@ namespace AmigosMauiV1.ViewModels
         #region Methods
         public SignInViewModel(INavigation navigation)
         {
+            EntryAsPassword = true;
+            _dBMokup = new DBMokup();
+            _navigation = navigation;
+
             GoToSignUpCommand = new Command(async() => await _navigation!.PushAsync(new SignUpPage()));
             SignInCommand = new Command(OnSignInButtonClicked, CanSignIn);
             ShowPasswordCommand = new Command(() =>
@@ -135,9 +139,7 @@ namespace AmigosMauiV1.ViewModels
 
             TogglePasswordButtonText = FontHelper.CLOSED_EYE_ICON;
 
-            EntryAsPassword = true;
-            _dBMokup = new DBMokup();
-            _navigation = navigation;
+            
 
             if (_isDebugMode)
             {
@@ -165,9 +167,12 @@ namespace AmigosMauiV1.ViewModels
         {
             if (_dBMokup!.IsExist(UserName, UserPassword))
             {
-                MessageText = MessagesHelper.SIGNINSUCCESSMESSAGE;
-                MessageColor = Colors.Green;
-                //Show a success message or navigate to the next page
+                //Update CurrentUser
+                (App.Current as App)!.CurrentUser = _dBMokup.GetUserByEmail(UserName);
+
+                //Move to MainPage
+                Application.Current.Windows[0].Page = new AppShell();
+
             }
             else
             {
