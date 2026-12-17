@@ -6,6 +6,8 @@ namespace AmigosMauiV1.Views;
 
 public partial class SignInPage : ContentPage
 {
+
+    //Constructor פעולה בונה
     public SignInPage()
 	{
 		InitializeComponent();

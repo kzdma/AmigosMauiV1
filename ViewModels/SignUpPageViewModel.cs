@@ -10,6 +10,7 @@ using System.Windows.Input;
 
 namespace AmigosMauiV1.ViewModels
 {
+    //New SignUp Branch
     public partial class SignUpPageViewModel : ObservableObject
     {
         #region Properties
