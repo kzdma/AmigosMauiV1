@@ -172,7 +172,6 @@ namespace AmigosMauiV1.ViewModels
 
                 //Move to MainPage
                 Application.Current.Windows[0].Page = new AppShell();
-
             }
             else
             {

@@ -7,6 +7,7 @@ namespace AmigosMauiV1
     {
         public AppUser CurrentUser { get; set; }
 
+
         public App()
         {
             InitializeComponent();

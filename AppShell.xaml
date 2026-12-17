@@ -3,14 +3,50 @@
     x:Class="AmigosMauiV1.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:AmigosMauiV1"
+    xmlns:local="clr-namespace:AmigosMauiV1.Views"
     Title="AmigosMauiV1">
 
-    <!--<ShellContent
+    <ShellContent
         Title="Home"
         ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />-->
+        Route="MainPage" />
 
-   
 
+    <Shell.TitleView>
+        <HorizontalStackLayout>
+
+            <!--  Home Option  -->
+            <Button
+                Margin="0,5,5,5"
+                BackgroundColor="Wheat"
+                FontFamily="MaterialIcons"
+                FontSize="24"
+                HorizontalOptions="Start"
+                Text="{Binding HomeIcon}"
+                TextColor="Black" />
+
+            <!--  IsAdmin Option  -->
+            <Button
+                Margin="5"
+                BackgroundColor="Wheat"
+                FontFamily="MaterialIcons"
+                FontSize="24"
+                HorizontalOptions="Start"
+                IsVisible="{Binding IsAdmin}"
+                Text="{Binding AdminIcon}"
+                TextColor="Black" />
+
+            <!--  Logout Option  -->
+            <Button
+                Margin="5"
+                BackgroundColor="Wheat"
+                Command="{Binding LogoutCommand}"
+                FontFamily="MaterialIcons"
+                FontSize="24"
+                HorizontalOptions="Start"
+                Text="{Binding ExitIcon}"
+                TextColor="Black" />
+
+        </HorizontalStackLayout>
+    </Shell.TitleView>
 </Shell>
